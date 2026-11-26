@@ -35,10 +35,35 @@ server:
   servlet:
     context-path: /doctor
 management:
+
+  health:
+    show-details: always
+    circuitbreaker:
+      enable: true
+  endpoint:
+    health:
+      show-details: always
   endpoints:
     web:
       exposure:
         include: "*"
-  health:
-    show-details: always
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      doctorService:                       # <- add this line, then indent everything below by 2 more spaces
+        registerHealthIndicator: true
+        eventConsumerBufferSize: 10
+        failureRateThreshold: 50
+        minimumNumberOfCalls: 5
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 2
+        slidingWindowSize: 10
+        slidingWindowType: COUNT_BASED
+
+logging:
+  file:
+    name: /home/abdo/Documents/elk/logs/doctor-service.log
+
 
