@@ -1,0 +1,33 @@
+spring:
+  eureka:
+    client:
+      service-url:
+        defaultZone: http://host.docker.internal:8761/eureka/
+    instance:
+      prefer-ip-address: true
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:h2:file:./database/payment
+    username: sa
+    password: password
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        trace: true
+        web-allow-others: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate.format_sql: update
+server:
+  port: 7777
+  servlet:
+    context-path: /payment
+
