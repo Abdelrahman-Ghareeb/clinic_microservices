@@ -14,6 +14,7 @@ public class PaymentController {
 
     @GetMapping("/{transactionId}")
     public PaymentDto getPaymentById(@PathVariable String transactionId) {
+        System.out.println("BR");
         return paymentService.getPaymentById(transactionId);
     }
 
